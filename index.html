@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0f1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ቃና ቢንጎ">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ቃና ቢንጎ — ተጫዋች</title>
+<style>
+/* ========== THEMES ========== */
+:root, [data-theme="dark"]{
+  --bg:#0b0f1a; --panel:#131a2a; --panel2:#1a2336; --line:#26314a;
+  --txt:#eaf0ff; --dim:#93a1bd; --gold:#f5c451; --green:#22c55e; --blue:#3b82f6; --red:#ef4444;
+  --b:#ef4444; --i:#f59e0b; --n:#22c55e; --g:#3b82f6; --o:#a855f7;
+  --warn-orange:#f97316;
+  --header-grad:linear-gradient(90deg,#131a2a,#1c2740);
+  --card-shadow:0 6px 18px rgba(0,0,0,.5);
+  --bar-bg:rgba(19,26,42,.97);
+}
+
+[data-theme="light"]{
+  --bg:#f0f4f8; --panel:#ffffff; --panel2:#e8eef5; --line:#c5d0e0;
+  --txt:#1a2336; --dim:#5a6a82; --gold:#d4a017; --green:#16a34a; --blue:#2563eb; --red:#dc2626;
+  --b:#ef4444; --i:#f59e0b; --n:#22c55e; --g:#3b82f6; --o:#a855f7;
+  --warn-orange:#ea580c;
+  --header-grad:linear-gradient(90deg,#ffffff,#e8eef5);
+  --card-shadow:0 4px 14px rgba(0,0,0,.12);
+  --bar-bg:rgba(255,255,255,.95);
+}
+
+[data-theme="midnight"]{
+  --bg:#0a0e17; --panel:#121826; --panel2:#1a2235; --line:#2a3550;
+  --txt:#dce6ff; --dim:#7a8ba8; --gold:#60a5fa; --green:#34d399; --blue:#818cf8; --red:#f87171;
+  --b:#f87171; --i:#fbbf24; --n:#34d399; --g:#60a5fa; --o:#c084fc;
+  --warn-orange:#fb923c;
+  --header-grad:linear-gradient(90deg,#0f172a,#1e293b);
+  --card-shadow:0 6px 20px rgba(0,0,0,.6);
+  --bar-bg:rgba(15,23,42,.97);
+}
+
+[data-theme="emerald"]{
+  --bg:#0a1a14; --panel:#0f241c; --panel2:#16302a; --line:#1e4038;
+  --txt:#e0fff0; --dim:#7ab89a; --gold:#34d399; --green:#10b981; --blue:#2dd4bf; --red:#f87171;
+  --b:#f87171; --i:#fbbf24; --n:#34d399; --g:#2dd4bf; --o:#a78bfa;
+  --warn-orange:#fb923c;
+  --header-grad:linear-gradient(90deg,#0f241c,#16302a);
+  --card-shadow:0 6px 18px rgba(0,0,0,.55);
+  --bar-bg:rgba(15,36,28,.97);
+}
+
+[data-theme="sunset"]{
+  --bg:#1a0f0a; --panel:#261610; --panel2:#33201a; --line:#4a3028;
+  --txt:#fff0e8; --dim:#c4a090; --gold:#f59e0b; --green:#84cc16; --blue:#f97316; --red:#ef4444;
+  --b:#ef4444; --i:#f59e0b; --n:#84cc16; --g:#f97316; --o:#e879f9;
+  --warn-orange:#fb923c;
+  --header-grad:linear-gradient(90deg,#261610,#3d2418);
+  --card-shadow:0 6px 18px rgba(0,0,0,.5);
+  --bar-bg:rgba(38,22,16,.97);
+}
+
+[data-theme="purple"]{
+  --bg:#120a1a; --panel:#1c1228; --panel2:#271a36; --line:#3d2a52;
+  --txt:#f3e8ff; --dim:#b09ac8; --gold:#e879f9; --green:#a3e635; --blue:#a78bfa; --red:#f472b6;
+  --b:#f472b6; --i:#fbbf24; --n:#a3e635; --g:#a78bfa; --o:#c084fc;
+  --warn-orange:#fb923c;
+  --header-grad:linear-gradient(90deg,#1c1228,#2a1a3e);
+  --card-shadow:0 6px 18px rgba(0,0,0,.55);
+  --bar-bg:rgba(28,18,40,.97);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:"Noto Sans Ethiopic",-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;overscroll-behavior:none;
+  transition:background .3s, color .3s}
+body{padding-bottom:90px}
+header{position:sticky;top:0;z-index:20;background:var(--header-grad);
+  border-bottom:2px solid var(--gold);padding:10px 12px;display:flex;align-items:center;gap:8px;
+  transition:background .3s}
+h1{margin:0;font-size:18px;color:var(--gold)}
+.spacer{flex:1}
+.pill{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:5px 10px;font-size:12px;color:var(--dim)}
+.pill b{color:var(--txt)}
+select,input,button{font-family:inherit;font-size:15px}
+select,input{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;transition:background .3s,border-color .3s,color .3s}
+button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+button:active{transform:scale(.97)}
+button.primary{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:800}
+button.green{background:var(--green);border-color:var(--green);color:#052e12;font-weight:800}
+button.ghost{background:transparent}
+button.danger{background:rgba(239,68,68,.2);border-color:var(--red);color:#fca5a5}
+main{padding:10px;max-width:640px;margin:0 auto}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;transition:background .3s,border-color .3s}
+.box h2{margin:0 0 8px;font-size:13px;color:var(--gold)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.f{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--dim)}
+.small{font-size:11.5px;color:var(--dim);line-height:1.5}
+.msg{margin-top:8px;padding:10px 12px;border-radius:12px;font-weight:800;font-size:14px;display:none;line-height:1.4}
+.msg.show{display:block}
+.msg.ok{background:rgba(34,197,94,.16);border:1px solid var(--green);color:#86efac}
+.msg.bad{background:rgba(239,68,68,.16);border:1px solid var(--red);color:#fca5a5}
+.msg.warn{background:rgba(245,196,81,.16);border:1px solid var(--gold);color:var(--gold)}
+.msg.near{background:rgba(249,115,22,.18);border:1px solid var(--warn-orange);color:#fdba74}
+
+/* multi-card grid */
+.cards-grid{
+  display:grid;
+  gap:8px;
+  width:100%;
+}
+.cards-grid.count-1{grid-template-columns:1fr}
+.cards-grid.count-2{grid-template-columns:1fr 1fr}
+.cards-grid.count-3{grid-template-columns:1fr 1fr; grid-template-rows:auto auto}
+.cards-grid.count-3 .card-slot:last-child{grid-column:1 / -1; max-width:70%; margin:0 auto}
+.cards-grid.count-4{grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr}
+
+.card-slot{
+  background:#fff;
+  border-radius:12px;
+  padding:6px;
+  box-shadow:var(--card-shadow);
+  position:relative;
+  min-width:0;
+  transition:box-shadow .25s, transform .2s;
+}
+.card-slot .card-num{
+  position:absolute;
+  top:-8px; left:50%; transform:translateX(-50%);
+  background:var(--gold); color:#171717;
+  font-weight:900; font-size:13px;
+  padding:2px 12px; border-radius:10px;
+  z-index:2; white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.3);
+}
+.card-slot.winner{box-shadow:0 0 0 3px var(--red), 0 8px 22px rgba(0,0,0,.55)}
+.card-slot.near-win{
+  box-shadow:0 0 0 3px var(--warn-orange), 0 0 16px rgba(249,115,22,.45);
+  animation:nearPulse 1.4s ease-in-out infinite;
+}
+@keyframes nearPulse{
+  0%,100%{box-shadow:0 0 0 3px var(--warn-orange), 0 0 12px rgba(249,115,22,.35)}
+  50%{box-shadow:0 0 0 4px var(--warn-orange), 0 0 22px rgba(249,115,22,.6)}
+}
+
+.bhead,.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bhead{margin-bottom:4px; margin-top:10px}
+.bhead div{aspect-ratio:1/.5;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(12px,3.2vw,18px);font-weight:900;color:#fff}
+.cell{aspect-ratio:1;border-radius:7px;background:#eef2f9;border:2px solid #cbd5e1;display:flex;align-items:center;
+  justify-content:center;font-size:clamp(11px,3.5vw,18px);font-weight:800;color:#1f2937;user-select:none;position:relative;transition:.12s}
+.cell.called{border-color:#16a34a;color:#166534}
+.cell.mk{background:var(--green);color:#052e12;border-color:#15803d}
+.cell.free{background:var(--gold);color:#171717;font-size:clamp(9px,2.5vw,12px)}
+.cell.wl{box-shadow:0 0 0 3px var(--red) inset; background:#fecaca !important; color:#7f1d1d !important; border-color:#ef4444 !important}
+.cell.near-cell{
+  box-shadow:0 0 0 2px var(--warn-orange) inset;
+  background:#ffedd5 !important;
+  color:#9a3412 !important;
+  border-color:var(--warn-orange) !important;
+}
+.cell .dot{position:absolute;top:2px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+
+.mycards{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap}
+.mc{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-weight:800;font-size:13px;transition:background .2s,border-color .2s,color .2s}
+.mc.on{background:var(--gold);color:#171717;border-color:var(--gold)}
+.mc.near{border-color:var(--warn-orange);color:var(--warn-orange);background:rgba(249,115,22,.12);animation:nearPulse 1.4s ease-in-out infinite}
+.mc.win{border-color:var(--red);color:var(--red);background:rgba(239,68,68,.15)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bar-bg);border-top:1px solid var(--line);
+  padding:10px 12px;display:flex;gap:8px;justify-content:center;backdrop-filter:blur(6px);transition:background .3s}
+.bar button{flex:1;max-width:220px;font-size:16px;font-weight:900;padding:14px}
+
+/* BINGO overlay */
+.bingo-overlay{
+  position:fixed; inset:0; z-index:100;
+  background:rgba(0,0,0,.75);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.bingo-overlay.show{opacity:1; pointer-events:auto}
+.bingo-burst{
+  text-align:center;
+  animation:bingoPop .7s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+.bingo-burst .big{
+  font-size:clamp(48px,18vw,96px);
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:0 0 30px rgba(245,196,81,.8), 0 4px 0 #b45309;
+  letter-spacing:4px;
+  line-height:1;
+}
+.bingo-burst .sub{
+  margin-top:12px;
+  font-size:18px;
+  font-weight:800;
+  color:#fff;
+}
+.bingo-burst .pat{
+  margin-top:6px;
+  font-size:14px;
+  color:var(--dim);
+}
+@keyframes bingoPop{
+  0%{transform:scale(.3) rotate(-8deg); opacity:0}
+  60%{transform:scale(1.12) rotate(2deg); opacity:1}
+  100%{transform:scale(1) rotate(0); opacity:1}
+}
+
+.call-row{display:flex;gap:6px;align-items:center;margin-top:6px}
+.call-row input{flex:1; min-width:0}
+
+/* status line under cards */
+.status-line{
+  margin-top:8px;
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+  min-height:20px;
+  color:var(--dim);
+}
+.status-line.near{color:var(--warn-orange)}
+.status-line.win{color:var(--red)}
+
+/* Theme select compact */
+#themeSel{padding:6px 8px;font-size:12px;max-width:110px}
+#langSel{padding:6px 8px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ቃና ቢንጎ</h1>
+  <div class="spacer"></div>
+  <select id="themeSel" title="Theme">
+    <option value="dark">🌙 Dark</option>
+    <option value="light">☀️ Light</option>
+    <option value="midnight">🌌 Midnight</option>
+    <option value="emerald">🌿 Emerald</option>
+    <option value="sunset">🌅 Sunset</option>
+    <option value="purple">💜 Purple</option>
+  </select>
+  <select id="langSel">
+    <option value="am">አማርኛ</option>
+    <option value="en">English</option>
+  </select>
+</header>
+
+<main>
+  <!-- Card picker -->
+  <div class="box">
+    <div class="row">
+      <label class="f" style="flex:1">
+        <span data-i18n="myCardNo">የካርድ ቁጥር (1–200)</span>
+        <input id="cardIn" type="number" min="1" max="200" inputmode="numeric" placeholder="1–200">
+      </label>
+      <button class="primary" id="btnAdd" style="align-self:flex-end" data-i18n="addCard">ጨምር</button>
+      <button id="btnClearCards" style="align-self:flex-end" data-i18n="clearCards">አጽዳ</button>
+    </div>
+    <div class="mycards" id="myCards" style="margin-top:8px"></div>
+    <div class="small" style="margin-top:6px" data-i18n="max4">እስከ 4 ካርዶች በአንድ ጊዜ።</div>
+  </div>
+
+  <!-- Manual call -->
+  <div class="box">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="small" data-i18n="called">የተጠሩ</span>: <b id="cCount">0</b>/75
+      <span class="small" id="lastTxt" style="color:var(--gold)"></span>
+    </div>
+    <div class="call-row">
+      <input id="numIn" type="number" min="1" max="75" inputmode="numeric" placeholder="1–75">
+      <button class="green" id="btnAddNum" data-i18n="addCall">ጨምር</button>
+      <button id="btnUndo" data-i18n="undo">መልስ</button>
+    </div>
+  </div>
+
+  <!-- Cards grid -->
+  <div class="box" style="padding:8px">
+    <div id="cardsGrid" class="cards-grid count-0"></div>
+    <div class="status-line" id="statusLine"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+</main>
+
+<div class="bar">
+  <button class="green" id="btnBingo" data-i18n="bingoBtn">ቢንጎ! አረጋግጥ</button>
+  <button class="ghost" id="btnNewRound" data-i18n="newRound">አዲስ ዙር</button>
+</div>
+
+<!-- Animated BINGO overlay -->
+<div class="bingo-overlay" id="bingoOverlay">
+  <div class="bingo-burst">
+    <div class="big">BINGO!</div>
+    <div class="sub" id="bingoSub"></div>
+    <div class="pat" id="bingoPat"></div>
+  </div>
+</div>
+
+<script>
+/* ================= i18n ================= */
+const T={
+ am:{
+  myCardNo:"የካርድ ቁጥር (1–200)", addCard:"ጨምር", clearCards:"አጽዳ", max4:"እስከ 4 ካርዶች በአንድ ጊዜ።",
+  called:"የተጠሩ", addCall:"ጨምር", undo:"መልስ",
+  bingoBtn:"ቢንጎ! አረጋግጥ", newRound:"አዲስ ዙር",
+  mRange:"ከ1 እስከ 200 ቁጥር አስገባ።", mRange75:"ከ1 እስከ 75 ቁጥር አስገባ።",
+  mAdded:"ካርድ #{n} ተጨምሯል።", mMax:"እስከ 4 ካርዶች ብቻ።", mNoCard:"በመጀመሪያ ካርድ ጨምር።",
+  mNoCalls:"እስካሁን ጥሪ አልገባም።", mNewRound:"አዲስ ዙር። ሁሉም ምልክቶች ተጠርገዋል።",
+  mWin:"🎉 ቢንጎ! ካርድ #{n}", mNoWin:"ምንም ካርድ አላሸነፈም።",
+  needMore:"{k} ይቀራል",
+  nearWarn:"⚠️ ካርድ #{n} አንድ ብቻ ይቀራል! ({pat})",
+  nearWarnMulti:"⚠️ {list} አንድ ብቻ ይቀራል!",
+  autoWin:"🎉 አውቶማቲክ ቢንጎ! ካርድ #{n}",
+  statusReady:"በራስ-ሰር ይታወቃል…",
+  statusNear:"⚠️ አንድ ብቻ ይቀራል — ትኩረት!",
+  statusWin:"🎉 ቢንጎ ተገኝቷል!",
+  pRow:"ረድፍ", pCol:"አምድ", pDiag1:"ሰያፍ ↘", pDiag2:"ሰያፍ ↗",
+  pOut:"አራት የውጭ ጥጎች", pIn:"አራት የውስጥ ጥጎች", pDia:"ትንሽ አልማዝ / ፕላስ"
+ },
+ en:{
+  myCardNo:"Card number (1–200)", addCard:"Add", clearCards:"Clear", max4:"Up to 4 cards at once.",
+  called:"Called", addCall:"Add", undo:"Undo",
+  bingoBtn:"BINGO! Check", newRound:"New round",
+  mRange:"Enter a number from 1 to 200.", mRange75:"Enter a number from 1 to 75.",
+  mAdded:"Card #{n} added.", mMax:"Maximum 4 cards.", mNoCard:"Add a card first.",
+  mNoCalls:"No calls entered yet.", mNewRound:"New round. All marks cleared.",
+  mWin:"🎉 BINGO! Card #{n}", mNoWin:"No card has won yet.",
+  needMore:"{k} to go",
+  nearWarn:"⚠️ Card #{n} needs only 1 more! ({pat})",
+  nearWarnMulti:"⚠️ {list} need only 1 more!",
+  autoWin:"🎉 Auto BINGO! Card #{n}",
+  statusReady:"Auto-detecting…",
+  statusNear:"⚠️ One left — watch closely!",
+  statusWin:"🎉 BINGO found!",
+  pRow:"Row", pCol:"Column", pDiag1:"Diagonal ↘", pDiag2:"Diagonal ↗",
+  pOut:"Four Outside Corners", pIn:"Four Inside Corners", pDia:"Small Diamond / Plus"
+ }
+};
+let LANG='am';
+const t=(k,o={})=>{let s=T[LANG][k]||k;for(const p in o)s=s.replace('{'+p+'}',o[p]);return s;};
+
+/* ========= identical card generator ========= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function genCard(no){
+  const rnd=mulberry32(987654321+no*7919),cols=[];
+  for(let c=0;c<5;c++){
+    const pool=[];for(let v=c*15+1;v<=c*15+15;v++)pool.push(v);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    const take=pool.slice(0,5).sort((a,b)=>a-b);
+    if(c===2)take[2]=0;
+    cols.push(take);
+  }
+  return cols;
+}
+const CARDS={};for(let i=1;i<=200;i++)CARDS[i]=genCard(i);
+const LET=['B','I','N','G','O'];
+const rc=(r,c)=>r*5+c;
+
+/* ========= Auto-detect patterns only ========= */
+function linesFor(){
+  const L=[];
+  // Rows
+  for(let r=0;r<5;r++) L.push({name:t('pRow')+' '+(r+1), cells:[0,1,2,3,4].map(c=>rc(r,c))});
+  // Columns
+  for(let c=0;c<5;c++) L.push({name:LET[c]+' '+t('pCol'), cells:[0,1,2,3,4].map(r=>rc(r,c))});
+  // Both diagonals
+  L.push({name:t('pDiag1'), cells:[0,1,2,3,4].map(i=>rc(i,i))});
+  L.push({name:t('pDiag2'), cells:[0,1,2,3,4].map(i=>rc(i,4-i))});
+  // Four outside corners
+  L.push({name:t('pOut'), cells:[rc(0,0),rc(0,4),rc(4,0),rc(4,4)]});
+  // Four inside corners
+  L.push({name:t('pIn'), cells:[rc(1,1),rc(1,3),rc(3,1),rc(3,3)]});
+  // Small diamond / plus
+  L.push({name:t('pDia'), cells:[rc(1,2),rc(2,1),rc(2,3),rc(3,2),rc(2,2)]});
+  return L;
+}
+
+/* ========= state ========= */
+const KEY='kanaBingoMobile_v3';
+const DEF={lang:'am', theme:'dark', myCards:[], called:[], marks:{}, winHighlight:{}, nearHighlight:{}, announcedWins:{}};
+const __store=(()=>{try{const s=window[['local','Storage'].join('')];s.setItem('__t','1');s.removeItem('__t');return s;}catch(e){const d={};return{getItem:k=>(k in d?d[k]:null),setItem:(k,v)=>{d[k]=v;},removeItem:k=>{delete d[k];}};}})();
+let S=load();
+function load(){try{const r=__store.getItem(KEY);return r?Object.assign({},DEF,JSON.parse(r)):Object.assign({},DEF);}catch(e){return Object.assign({},DEF);}}
+function save(){try{__store.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function marksOf(n){if(!S.marks[n])S.marks[n]=[];return S.marks[n];}
+
+/* ========= Theme ========= */
+function applyTheme(name){
+  const theme = name || S.theme || 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  S.theme = theme;
+  // Update browser theme-color meta
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta){
+    const styles = getComputedStyle(document.documentElement);
+    meta.content = styles.getPropertyValue('--bg').trim() || '#0b0f1a';
+  }
+  save();
+}
+
+/* ========= helpers ========= */
+function msg(text,cls){const e=document.getElementById('msg');e.textContent=text;e.className='msg show '+cls;}
+function buzz(pat){try{navigator.vibrate&&navigator.vibrate(pat);}catch(e){}}
+
+function markedSet(no){
+  const cols=CARDS[no], mk=new Set(), man=marksOf(no);
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+    const v=cols[c][r], i=rc(r,c);
+    if(v===0){mk.add(i);continue;}
+    if(S.called.includes(v) || man.includes(i)) mk.add(i);
+  }
+  return mk;
+}
+
+function bestLine(no){
+  const mk=markedSet(no); let best=null;
+  linesFor().forEach(l=>{
+    const miss=l.cells.filter(i=>!mk.has(i)).length;
+    if(!best||miss<best.miss) best={miss,line:l};
+  });
+  return best;
+}
+
+function checkWin(no){
+  const mk=markedSet(no), cols=CARDS[no], last=S.called[S.called.length-1];
+  const done=linesFor().filter(l=>l.cells.every(i=>mk.has(i)));
+  if(!done.length) return {ok:false, miss:bestLine(no).miss};
+  // Prefer a line that uses the last call if possible
+  const withLast = last ? done.filter(l=>l.cells.some(i=>{
+    const r=Math.floor(i/5), c=i%5;
+    return cols[c][r]===last;
+  })) : done;
+  return {ok:true, line: (withLast[0]||done[0]) };
+}
+
+/* ========= Real-time auto detection ========= */
+function autoDetect(){
+  if(!S.myCards.length){
+    S.winHighlight={};
+    S.nearHighlight={};
+    updateStatus('');
+    return;
+  }
+
+  const newWinHighlight = {};
+  const newNearHighlight = {};
+  let anyWin = false;
+  let anyNear = false;
+  const nearList = [];
+  const justWon = [];
+
+  S.myCards.forEach(no=>{
+    const r = checkWin(no);
+    if(r.ok){
+      anyWin = true;
+      newWinHighlight[no] = r.line.cells;
+      // Announce only once per card per round (until new round / undo clears)
+      if(!S.announcedWins[no]){
+        S.announcedWins[no] = true;
+        justWon.push({no, line:r.line});
+      }
+    } else {
+      const best = bestLine(no);
+      if(best.miss === 1){
+        anyNear = true;
+        newNearHighlight[no] = best.line.cells;
+        nearList.push({no, pat: best.line.name});
+      }
+    }
+  });
+
+  S.winHighlight = newWinHighlight;
+  S.nearHighlight = newNearHighlight;
+  save();
+
+  // Trigger win overlays (one after another if multiple)
+  if(justWon.length){
+    justWon.forEach((w, idx)=>{
+      setTimeout(()=>{
+        showBingo(w.no, w.line.name);
+        msg(t('autoWin',{n:w.no}), 'ok');
+      }, idx * 3000);
+    });
+    buzz([40,50,80,50,120,40,200]);
+  } else if(anyNear && !anyWin){
+    // Clear warning message only if no win
+    if(nearList.length === 1){
+      msg(t('nearWarn',{n:nearList[0].no, pat:nearList[0].pat}), 'near');
+    } else {
+      const list = nearList.map(x=>'#'+x.no).join(', ');
+      msg(t('nearWarnMulti',{list}), 'near');
+    }
+    buzz([30,40,30]);
+  }
+
+  // Status line
+  if(anyWin) updateStatus(t('statusWin'), 'win');
+  else if(anyNear) updateStatus(t('statusNear'), 'near');
+  else updateStatus(t('statusReady'), '');
+}
+
+function updateStatus(text, cls){
+  const el = document.getElementById('statusLine');
+  el.textContent = text;
+  el.className = 'status-line' + (cls ? ' '+cls : '');
+}
+
+/* ========= render ========= */
+function renderCardSlot(no){
+  const cols=CARDS[no];
+  const mk=markedSet(no);
+  const winCells = S.winHighlight[no] ? new Set(S.winHighlight[no]) : null;
+  const nearCells = S.nearHighlight[no] ? new Set(S.nearHighlight[no]) : null;
+  const bg={B:'var(--b)',I:'var(--i)',N:'var(--n)',G:'var(--g)',O:'var(--o)'};
+
+  let slotClass = 'card-slot';
+  if(winCells) slotClass += ' winner';
+  else if(nearCells) slotClass += ' near-win';
+
+  let h=`<div class="${slotClass}" data-no="${no}">
+    <div class="card-num">CARD #${no}</div>
+    <div class="bhead">`;
+  LET.forEach(l=>h+=`<div style="background:${bg[l]}">${l}</div>`);
+  h+='</div><div class="bgrid">';
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+    const v=cols[c][r], i=rc(r,c);
+    const cl=['cell'];
+    if(v===0) cl.push('free');
+    else{
+      if(S.called.includes(v)) cl.push('called');
+      if(mk.has(i)) cl.push('mk');
+    }
+    if(winCells && winCells.has(i)) cl.push('wl');
+    else if(nearCells && nearCells.has(i) && !mk.has(i)) cl.push('near-cell'); // only the missing cell(s)
+    const dot=(v!==0 && S.called.includes(v)) ? '<i class="dot"></i>' : '';
+    h+=`<div class="${cl.join(' ')}" data-i="${i}" data-no="${no}">${v===0?'FREE':v}${dot}</div>`;
+  }
+  h+='</div></div>';
+  return h;
+}
+
+function renderCards(){
+  const grid=document.getElementById('cardsGrid');
+  const n=S.myCards.length;
+  grid.className='cards-grid count-'+Math.min(n,4);
+  if(!n){
+    grid.innerHTML='<div class="small" style="text-align:center;padding:24px;color:var(--dim)">'+t('mNoCard')+'</div>';
+    return;
+  }
+  grid.innerHTML = S.myCards.map(no=>renderCardSlot(no)).join('');
+  // tap handlers
+  grid.querySelectorAll('.cell').forEach(el=>{
+    el.onclick=()=>{
+      const no=Number(el.dataset.no), i=Number(el.dataset.i);
+      const cols=CARDS[no];
+      if(cols[i%5][Math.floor(i/5)]===0) return;
+      const m=marksOf(no), k=m.indexOf(i);
+      if(k>=0) m.splice(k,1); else m.push(i);
+      // clear win/near highlight if user re-marks
+      if(S.winHighlight[no]){ delete S.winHighlight[no]; }
+      if(S.nearHighlight[no]){ delete S.nearHighlight[no]; }
+      // allow re-announce if they unmarked a winning cell
+      if(S.announcedWins[no]){ delete S.announcedWins[no]; }
+      buzz(12);
+      save();
+      renderAll();
+      autoDetect();
+    };
+  });
+}
+
+function renderMy(){
+  const w=document.getElementById('myCards');
+  w.innerHTML='';
+  if(!S.myCards.length){
+    const d=document.createElement('div'); d.className='small'; d.textContent='—'; w.appendChild(d); return;
+  }
+  S.myCards.forEach(n=>{
+    const b=document.createElement('button');
+    b.className='mc on';
+    const r = checkWin(n);
+    const miss = r.ok ? 0 : bestLine(n).miss;
+    if(r.ok) b.classList.add('win');
+    else if(miss<=1) b.classList.add('near');
+    b.innerHTML='#'+n+' <span style="font-weight:600;font-size:11px;opacity:.8">'+t('needMore',{k:miss})+'</span>';
+    b.onclick=()=>{ /* already shown */ };
+    b.oncontextmenu=e=>{
+      e.preventDefault();
+      S.myCards=S.myCards.filter(x=>x!==n);
+      delete S.marks[n];
+      delete S.winHighlight[n];
+      delete S.nearHighlight[n];
+      delete S.announcedWins[n];
+      save(); renderAll(); autoDetect();
+    };
+    w.appendChild(b);
+  });
+}
+
+function renderCallsInfo(){
+  document.getElementById('cCount').textContent=S.called.length;
+  const last=S.called[S.called.length-1];
+  document.getElementById('lastTxt').textContent = last ? (LET[Math.floor((last-1)/15)]+'-'+last) : '';
+}
+
+function renderAll(){
+  renderCards();
+  renderMy();
+  renderCallsInfo();
+}
+
+function applyLang(){
+  document.querySelectorAll('[data-i18n]').forEach(e=>{
+    const k=e.getAttribute('data-i18n');
+    if(T[LANG][k]) e.textContent=T[LANG][k];
+  });
+  document.documentElement.lang=LANG;
+  renderAll();
+  autoDetect();
+}
+
+/* ========= BINGO overlay ========= */
+function showBingo(no, lineName){
+  document.getElementById('bingoSub').textContent = t('mWin',{n:no});
+  document.getElementById('bingoPat').textContent = lineName;
+  const ov=document.getElementById('bingoOverlay');
+  ov.classList.add('show');
+  buzz([40,50,80,50,120,40,200]);
+  setTimeout(()=>ov.classList.remove('show'), 2800);
+}
+document.getElementById('bingoOverlay').onclick=()=>{
+  document.getElementById('bingoOverlay').classList.remove('show');
+};
+
+/* ========= events ========= */
+document.getElementById('langSel').onchange=e=>{LANG=e.target.value;S.lang=LANG;save();applyLang();};
+
+document.getElementById('themeSel').onchange=e=>{
+  applyTheme(e.target.value);
+};
+
+document.getElementById('btnAdd').onclick=()=>{
+  const v=parseInt(document.getElementById('cardIn').value,10);
+  if(!v||v<1||v>200){msg(t('mRange'),'warn');return;}
+  if(S.myCards.includes(v)){msg('#'+v+' already added','warn');return;}
+  if(S.myCards.length>=4){msg(t('mMax'),'warn');return;}
+  S.myCards.push(v);
+  document.getElementById('cardIn').value='';
+  save(); renderAll();
+  msg(t('mAdded',{n:v}),'ok');
+  buzz(15);
+  autoDetect();
+};
+document.getElementById('cardIn').onkeydown=e=>{if(e.key==='Enter')document.getElementById('btnAdd').click();};
+
+document.getElementById('btnClearCards').onclick=()=>{
+  S.myCards=[]; S.marks={}; S.winHighlight={}; S.nearHighlight={}; S.announcedWins={};
+  save(); renderAll(); autoDetect();
+};
+
+document.getElementById('btnAddNum').onclick=()=>{
+  const v=parseInt(document.getElementById('numIn').value,10);
+  if(!v||v<1||v>75){msg(t('mRange75'),'warn');return;}
+  if(!S.called.includes(v)) S.called.push(v);
+  document.getElementById('numIn').value='';
+  // New call may create new wins → keep announcedWins so already-won cards don't re-fire
+  // but clear previous visual highlights so autoDetect recalculates cleanly
+  S.winHighlight={};
+  S.nearHighlight={};
+  save(); renderAll();
+  buzz(10);
+  autoDetect();
+};
+document.getElementById('numIn').onkeydown=e=>{if(e.key==='Enter')document.getElementById('btnAddNum').click();};
+
+document.getElementById('btnUndo').onclick=()=>{
+  S.called.pop();
+  S.winHighlight={};
+  S.nearHighlight={};
+  // Allow re-detection of wins after undo
+  S.announcedWins={};
+  save(); renderAll();
+  autoDetect();
+};
+
+document.getElementById('btnBingo').onclick=()=>{
+  if(!S.myCards.length){msg(t('mNoCard'),'warn');return;}
+  if(!S.called.length){msg(t('mNoCalls'),'warn');return;}
+
+  let anyWin=false;
+  S.myCards.forEach(no=>{
+    const r=checkWin(no);
+    if(r.ok){
+      anyWin=true;
+      S.winHighlight[no]=r.line.cells;
+      S.announcedWins[no]=true;
+      showBingo(no, r.line.name);
+    }
+  });
+  save();
+  renderCards();
+  if(!anyWin) msg(t('mNoWin'),'bad');
+  else updateStatus(t('statusWin'), 'win');
+};
+
+document.getElementById('btnNewRound').onclick=()=>{
+  S.called=[]; S.marks={}; S.winHighlight={}; S.nearHighlight={}; S.announcedWins={};
+  save(); renderAll();
+  msg(t('mNewRound'),'ok');
+  buzz(20);
+  autoDetect();
+};
+
+/* ========= init ========= */
+LANG=S.lang||'am';
+document.getElementById('langSel').value=LANG;
+document.getElementById('themeSel').value=S.theme||'dark';
+applyTheme(S.theme||'dark');
+applyLang();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
